@@ -11,14 +11,12 @@
   <a href="LICENSE"><img alt="Licenza MIT" src="https://img.shields.io/badge/licenza-MIT-22c55e"></a>
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude%20Code-agenti-8b5cf6">
   <img alt="Mercati" src="https://img.shields.io/badge/mercati-IT%20·%20ES%20·%20CH-3b82f6">
-  <img alt="Stato" src="https://img.shields.io/badge/stato-archiviato-64748b">
 </p>
 
 ---
 
 Questo repository è l'**adattamento** di [**ai-job-search**](https://github.com/MadsLorentzen/ai-job-search) di Mads Lorentzen (licenza MIT), pensato in origine per la Danimarca. Ci ho fatto girare la mia ricerca di lavoro dopo la laurea, da ottobre a dicembre 2026: più di 130 candidature inviate, poi un'offerta accettata. Qui trovi **tutto il sistema com'era alla fine**, ripulito dai miei dati, così puoi riusarlo per la tua ricerca.
 
-> **Stato: archiviato.** Il progetto si chiude con la mia ricerca: niente nuove funzioni né supporto. Il codice resta qui, libero da usare e modificare (MIT).
 > Progetto indipendente: non è affiliato né approvato da Anthropic o dall'autore originale.
 
 **Indice:** [Cosa fa](#cosa-fa) · [Come lavora la squadra](#come-lavora-la-squadra) · [Funzioni](#funzioni) · [Quick start](#quick-start) · [Una giornata tipo](#una-giornata-tipo) · [Lezioni imparate](#lezioni-imparate) · [Documentazione](#documentazione) · [Crediti](#crediti)

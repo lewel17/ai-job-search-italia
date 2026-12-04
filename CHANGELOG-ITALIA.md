@@ -2,7 +2,7 @@
 
 Le modifiche di questo fork rispetto al progetto originale. Il changelog del framework originale resta in [CHANGELOG.md](CHANGELOG.md).
 
-## [2.0.0] - 2026-12-04 · Il sistema completo (versione finale, archiviata)
+## [2.0.0] - 2026-12-04 · Il sistema completo
 
 Tutto quello che è stato costruito durante una ricerca di lavoro vera, da fine ottobre a dicembre 2026, ripulito dai dati personali.
 
