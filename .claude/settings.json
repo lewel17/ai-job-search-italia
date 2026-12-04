@@ -27,7 +27,11 @@
       "Bash(python tools/fetch_page.py:*)",
       "Bash(python3 tools/fetch_page.py:*)",
       "Bash(python tools/posting_guard.py:*)",
-      "Bash(python3 tools/posting_guard.py:*)"
+      "Bash(python3 tools/posting_guard.py:*)",
+      "Bash(python3 tools/refresh_dashboard.py:*)",
+      "Bash(python3 tools/build_hub.py:*)",
+      "Bash(python3 tools/agent_log.py:*)",
+      "Bash(python3 tools/check_targets.py:*)"
     ],
     "ask": [
       "Edit(.claude/settings.json)",

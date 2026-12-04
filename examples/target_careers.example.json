@@ -1,0 +1,12 @@
+{
+  "_note": "Copy to documents/target_careers.json (git-ignored) and list your own target companies. kind: ashby | greenhouse | teamtailor_rss | html_links | manual. 'manual' = no readable feed (robots.txt says no, JS-only page, no careers page): the Scout checks it by hand. Optional top-level 'family' and 'exclude' are case-insensitive regexes on job titles that replace the defaults in tools/check_targets.py.",
+  "family": "business analyst|implementation|onboarding|operations|project coordinator|founder|chief of staff|consultant|graduate|junior|associate",
+  "exclude": "senior|head of|director|principal|lead\\b|\\bsdr\\b|\\bbdr\\b|account executive|engineer|developer|intern",
+  "companies": [
+    {"company": "Example Ashby Co", "priority": 1, "kind": "ashby", "url": "https://api.ashbyhq.com/posting-api/job-board/<board-name>"},
+    {"company": "Example Greenhouse Co", "priority": 1, "kind": "greenhouse", "url": "https://boards-api.greenhouse.io/v1/boards/<board-token>/jobs", "locations": ["milan", "milano", "italy", "remote"]},
+    {"company": "Example Teamtailor Co", "priority": 2, "kind": "teamtailor_rss", "url": "https://<company>.teamtailor.com/jobs.rss"},
+    {"company": "Example Careers Page Co", "priority": 2, "kind": "html_links", "url": "https://www.example.com/careers", "link_contains": "/careers/"},
+    {"company": "Example Manual Co", "priority": 3, "kind": "manual", "url": "https://www.example.org/jobs", "why": "pagina solo JavaScript: lo Scout la controlla a mano"}
+  ]
+}

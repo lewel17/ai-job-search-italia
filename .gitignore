@@ -40,6 +40,8 @@ linkedin_Profile.pdf
 *.jpeg
 *.png
 !cover_letters/OpenFonts/fonts/**
+# README screenshots, rendered from fake data by tools/make_demo.py
+!assets/readme/*-demo.png
 
 # OS files
 .DS_Store
@@ -122,3 +124,15 @@ company_research/*.json
 
 # /giro: ready-to-send applications (personal data)
 outbox/
+
+# tools/make_demo.py output (fake data, regenerate any time)
+/demo/
+
+# Target-company strategy and outreach (personal)
+documents/target_companies.md
+documents/target_careers.json
+documents/outreach_log.md
+
+# Call recordings and transcripts (personal, other people's voices)
+recordings/
+documents/calls/

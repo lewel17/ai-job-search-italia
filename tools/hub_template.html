@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hub agenti</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: one column on the phone; on desktop the approval queue and the team sit side by side,
+     targets and funnel below. Same tokens and look as the application dashboard. */
+  :root {
+    --drafted: #94a3b8; --active: #3b82f6; --interview: #f59e0b;
+    --offer: #8b5cf6; --hired: #22c55e; --closed: #ef4444; --archived: #a8a29e;
+    --opus: #8b5cf6; --sonnet: #2563eb; --haiku: #0d9488; --free: #64748b;
+    --bg: #f4f5f7; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e5e7eb; --hover: #f8fafc; --accent: #2563eb; --grid: #eef0f3;
+    --shadow: 0 1px 2px rgba(15,23,42,.05), 0 4px 16px rgba(15,23,42,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1120; --card: #131b2e; --text: #e2e8f0; --muted: #94a3b8;
+      --border: #24304a; --hover: #18223a; --accent: #60a5fa; --grid: #1e293b;
+      --opus: #a78bfa; --sonnet: #60a5fa; --haiku: #2dd4bf; --free: #94a3b8;
+      --shadow: 0 1px 2px rgba(0,0,0,.3); color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1120; --card: #131b2e; --text: #e2e8f0; --muted: #94a3b8;
+    --border: #24304a; --hover: #18223a; --accent: #60a5fa; --grid: #1e293b;
+    --opus: #a78bfa; --sonnet: #60a5fa; --haiku: #2dd4bf; --free: #94a3b8;
+    --shadow: 0 1px 2px rgba(0,0,0,.3); color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  .qi .chip { align-self: start; margin-top: 1px; }
+  body { background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px; line-height: 1.45; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-block: 24px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; text-wrap: balance; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  h2 { margin: 0; font-size: 16px; text-wrap: balance; }
+  h2 small { color: var(--muted); font-weight: 400; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 18px; min-width: 0; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; margin-bottom: 16px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .hint { color: var(--muted); font-size: 13px; margin: -6px 0 12px; }
+
+  /* funnel strip in the header */
+  .funnel { display: flex; gap: 6px; align-items: stretch; flex-wrap: wrap; }
+  .step { padding: 6px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); min-width: 78px; }
+  .step b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .step span { color: var(--muted); font-size: 12px; }
+  .arrow { align-self: center; color: var(--muted); font-size: 11px; text-align: center; font-variant-numeric: tabular-nums; }
+
+  /* flags */
+  .flags { border-left: 4px solid var(--interview); margin-bottom: 16px; display: grid; gap: 6px; }
+  .flags b { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+
+  /* queue */
+  .q { display: grid; gap: 0; }
+  .qi { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 11px 2px; border-bottom: 1px solid var(--border); }
+  .qi:last-child { border-bottom: 0; }
+  .qi .t { font-weight: 600; overflow-wrap: anywhere; }
+  .qi .d { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 12px;
+    font-weight: 600; white-space: nowrap; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+  .chip.dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+  .empty { color: var(--muted); padding: 14px 0; }
+  .count { font-variant-numeric: tabular-nums; }
+
+  /* team */
+  .team { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .agent { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+  .agent .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .agent .nm { font-weight: 700; font-size: 15px; }
+  .agent .role { color: var(--muted); font-size: 13px; }
+  .agent .when { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  .agent .last { font-size: 13px; border-top: 1px dashed var(--border); padding-top: 6px; overflow-wrap: anywhere; }
+  .agent .last .ago { color: var(--muted); font-size: 12px; display: block; }
+  .led { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+
+  /* targets */
+  .tg { display: grid; gap: 0; }
+  .tg h3 { margin: 14px 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .tg h3:first-child { margin-top: 0; }
+  .tr { display: grid; grid-template-columns: 26px minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.6fr); gap: 12px; padding: 10px 2px;
+    border-bottom: 1px solid var(--border); align-items: start; }
+  .tr .num { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tr .co { font-weight: 600; }
+  .tr .sub { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+  .tr .nx { font-size: 13px; overflow-wrap: anywhere; }
+  .tr .st { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  @media (max-width: 700px) { .tr { grid-template-columns: 22px minmax(0, 1fr); } .tr .st, .tr .nx { grid-column: 2; } }
+
+  /* log */
+  .log { display: grid; gap: 0; }
+  .lr { display: grid; grid-template-columns: 118px 110px minmax(0, 1fr); gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .lr .ts { color: var(--muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 600px) { .lr { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  footer { text-align: center; color: var(--muted); margin-top: 24px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Hub agenti</h1>
+      <p>Aggiornato il __DATE__ · gli agenti preparano, tu approvi in chat</p>
+    </div>
+    <div class="funnel" id="funnel" aria-label="Funnel candidature"></div>
+  </header>
+
+  <div class="panel flags" id="flags" hidden></div>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="h-q">
+      <div class="head"><h2 id="h-q">Da approvare <small class="count" id="qn"></small></h2></div>
+      <p class="hint">Niente parte senza il tuo OK. Scrivi in chat cosa approvi.</p>
+      <div class="q" id="queue"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-t">
+      <div class="head"><h2 id="h-t">La squadra</h2><small class="hint" style="margin:0">ultimo giro di ogni agente</small></div>
+      <div class="team" id="team"></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="h-c" style="margin-bottom:16px">
+    <div class="head"><h2 id="h-c">Aziende target <small class="count" id="tn"></small></h2><small class="hint" style="margin:0">stato dal tracker · contatti dall'outreach log</small></div>
+    <div class="tg" id="targets"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-l">
+    <div class="head"><h2 id="h-l">Ultimi giri</h2></div>
+    <div class="log" id="log"></div>
+  </section>
+
+  <footer>Generata da tools/build_hub.py · ai-job-search · __DATE__</footer>
+</div>
+
+<script>
+const HUB = __HUB__;
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const MODEL = {opus: "var(--opus)", sonnet: "var(--sonnet)", haiku: "var(--haiku)"};
+const mcol = m => MODEL[m] || "var(--free)";
+const TYPE = {application: ["Candidatura", "var(--active)"], linkedin: ["LinkedIn", "var(--sonnet)"],
+  email: ["Mail", "var(--interview)"], other: ["Altro", "var(--free)"]};
+const STATUS = {offer: ["Offerta", "var(--offer)"], hired: ["Assunto", "var(--hired)"], interview: ["Colloquio", "var(--interview)"],
+  applied: ["Inviata", "var(--active)"], rejected: ["Rifiutata", "var(--closed)"], no_response: ["Nessuna risposta", "var(--closed)"],
+  drafted: ["Preparata", "var(--drafted)"], withdrawn: ["Archiviata", "var(--archived)"]};
+const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "—";
+const NOW = new Date();
+function ago(ts) {
+  const t = new Date(ts); if (isNaN(t)) return esc(ts);
+  const h = (NOW - t) / 36e5;
+  if (h < 1) return "meno di un'ora fa";
+  if (h < 24) return Math.round(h) + " ore fa";
+  const d = Math.round(h / 24); return d === 1 ? "ieri" : d + " giorni fa";
+}
+const fmt = ts => { const t = new Date(ts); return isNaN(t) ? esc(ts) :
+  t.toLocaleString("it-IT", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}); };
+const link = l => !l ? "" : /^https?:\/\//.test(l) ? ` · <a href="${esc(l)}" target="_blank" rel="noopener">apri</a>` : ` · <code>${esc(l)}</code>`;
+
+// funnel
+const F = HUB.funnel;
+const steps = [["Inviate", F.sent], ["Risposte", F.replies], ["Colloqui", F.interviews], ["Offerte", F.offers]];
+$("funnel").innerHTML = steps.map(([l, n], i) =>
+  (i ? `<div class="arrow">→<br>${pct(n, steps[i - 1][1])}</div>` : "") +
+  `<div class="step"><b>${n}</b><span>${l}</span></div>`).join("");
+
+// flags
+if (HUB.flags.length) {
+  $("flags").hidden = false;
+  $("flags").innerHTML = `<b>Da sapere</b>` + HUB.flags.map(f => `<div>${esc(f.text)} <span class="hint" style="margin:0">· ${esc(f.from)}, ${ago(f.ts)}</span></div>`).join("");
+}
+
+// queue
+$("qn").textContent = HUB.queue.length ? `· ${HUB.queue.length}` : "";
+$("queue").innerHTML = HUB.queue.length ? HUB.queue.map(q => {
+  const [lab, c] = TYPE[q.type] || TYPE.other;
+  return `<div class="qi"><span class="chip" style="--c:${c}">${lab}</span><div>
+    <div class="t">${esc(q.title)}</div>
+    <div class="d">${esc(q.detail || "")}${q.detail ? " · " : ""}da ${esc(q.from)}${link(q.link)}</div></div></div>`;
+}).join("") : `<div class="empty">Coda vuota. Quando un agente prepara qualcosa, compare qui.</div>`;
+
+// team
+$("team").innerHTML = HUB.agents.map(a => {
+  const L = a.last;
+  const led = L ? (L.status === "error" || a.late ? "var(--closed)" : L.status === "partial" ? "var(--interview)" : "var(--hired)") : "var(--drafted)";
+  const late = a.late ? ` · <b style="color:var(--closed)">in ritardo: controlla Scheduled</b>` : "";
+  const last = L ? `<span class="ago">${ago(L.ts)}${L.pending ? ` · ${L.pending} da approvare` : ""}${late}</span>${esc(L.summary)}`
+    : (a.kind === "auto" ? `<span class="ago">non ancora attivo</span>Parte dopo il tuo OK.` : `<span class="ago">nessun giro registrato</span>Lavora quando lo chiami.`);
+  return `<article class="agent">
+    <div class="top"><span class="nm">${esc(a.name)}</span><span class="chip" style="--c:${mcol(a.model)}">${esc(a.model)}</span></div>
+    <div class="role">${esc(a.role)}</div>
+    <div class="when"><span class="led" style="--c:${led}"></span>${esc(a.schedule)}</div>
+    <div class="last">${last}</div></article>`;
+}).join("");
+
+// targets
+$("tn").textContent = HUB.targets.length ? `· ${HUB.targets.length}` : "";
+const groups = [[1, "Priorità 1 · da attaccare subito"], [2, "Priorità 2 · nelle prossime settimane"], [3, "Priorità 3 · da tenere d'occhio"]];
+$("targets").innerHTML = groups.map(([p, title]) => {
+  const ts = HUB.targets.filter(t => t.priority === p);
+  if (!ts.length) return "";
+  return `<h3>${title}</h3>` + ts.map(t => {
+    const s = STATUS[t.status];
+    const st = s ? `<span class="chip dot" style="--c:${s[1]}">${s[0]}</span>` : `<span class="chip" style="--c:var(--free)">Mai candidato</span>`;
+    const o = t.outreach.length ? t.outreach[t.outreach.length - 1] : null;
+    const oc = o ? `<span class="sub">contatto: ${esc(o.person)} (${esc(o.date)}) · ${esc(o.reply)}</span>` : `<span class="sub">nessun contatto ancora</span>`;
+    return `<div class="tr"><span class="num">${t.n}</span>
+      <div><div class="co">${esc(t.company)}</div><div class="sub">${esc(t.role)} · ${esc(t.pay)}</div></div>
+      <div class="st">${st}${oc}</div>
+      <div class="nx"><span class="sub">prossimo passo</span><br>${esc(t.next)}</div></div>`;
+  }).join("");
+}).join("") || `<div class="empty">Nessuna azienda target. Crea documents/target_companies.md partendo da examples/target_companies.example.md.</div>`;
+
+// log
+$("log").innerHTML = HUB.recent.length ? HUB.recent.map(r =>
+  `<div class="lr"><span class="ts">${fmt(r.ts)}</span><span><span class="chip" style="--c:${mcol(r.model)}">${esc(r.agent)}</span></span><span>${esc(r.summary)}</span></div>`).join("")
+  : `<div class="empty">Ancora nessun giro. Il primo comparirà qui appena attivi Postino e Scout.</div>`;
+</script>
+</body>
+</html>

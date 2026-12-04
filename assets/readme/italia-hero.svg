@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="AI Job Search Italia: una squadra di agenti Claude Code che cerca, valuta e prepara le candidature. Gli agenti preparano, tu approvi.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1120"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="flag" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22c55e"/>
+      <stop offset=".5" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#ef4444"/>
+    </linearGradient>
+    <style>
+      .t { font: 700 56px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #f8fafc; letter-spacing: -1.5px; }
+      .s { font: 400 24px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #cbd5e1; }
+      .p { font: 600 17px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #f8fafc; }
+      .m { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .n { font: 700 16px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #f8fafc; }
+    </style>
+  </defs>
+  <rect width="1200" height="360" rx="24" fill="url(#bg)"/>
+  <rect x="64" y="62" width="120" height="6" rx="3" fill="url(#flag)"/>
+  <text x="64" y="132" class="t">AI Job Search · Italia</text>
+  <text x="64" y="174" class="s">Una squadra di agenti Claude Code che cerca, valuta e prepara</text>
+  <text x="64" y="206" class="s">le tue candidature. <tspan fill="#f8fafc" font-weight="700">Gli agenti preparano, tu approvi.</tspan></text>
+
+  <!-- team chips -->
+  <g transform="translate(64,250)">
+    <rect width="150" height="56" rx="14" fill="#0d9488" fill-opacity=".22" stroke="#2dd4bf" stroke-opacity=".6"/>
+    <text x="16" y="25" class="n">Scout</text><text x="16" y="44" class="m" fill="#5eead4">haiku · 7:30</text>
+  </g>
+  <g transform="translate(228,250)">
+    <rect width="150" height="56" rx="14" fill="#0d9488" fill-opacity=".22" stroke="#2dd4bf" stroke-opacity=".6"/>
+    <text x="16" y="25" class="n">Postino</text><text x="16" y="44" class="m" fill="#5eead4">haiku · 8 e 18</text>
+  </g>
+  <g transform="translate(392,250)">
+    <rect width="150" height="56" rx="14" fill="#2563eb" fill-opacity=".22" stroke="#60a5fa" stroke-opacity=".6"/>
+    <text x="16" y="25" class="n">Valutatore</text><text x="16" y="44" class="m" fill="#93c5fd">sonnet</text>
+  </g>
+  <g transform="translate(556,250)">
+    <rect width="150" height="56" rx="14" fill="#2563eb" fill-opacity=".22" stroke="#60a5fa" stroke-opacity=".6"/>
+    <text x="16" y="25" class="n">Revisore</text><text x="16" y="44" class="m" fill="#93c5fd">sonnet</text>
+  </g>
+  <g transform="translate(720,250)">
+    <rect width="150" height="56" rx="14" fill="#8b5cf6" fill-opacity=".22" stroke="#a78bfa" stroke-opacity=".6"/>
+    <text x="16" y="25" class="n">Direttore</text><text x="16" y="44" class="m" fill="#c4b5fd">opus · la chat</text>
+  </g>
+
+  <!-- approval badge -->
+  <g transform="translate(906,72)">
+    <rect width="234" height="234" rx="18" fill="#f8fafc" fill-opacity=".06" stroke="#f8fafc" stroke-opacity=".18"/>
+    <text x="20" y="38" class="p">Da approvare · 3</text>
+    <rect x="20" y="56" width="194" height="40" rx="10" fill="#3b82f6" fill-opacity=".25"/>
+    <text x="34" y="81" class="m" fill="#bfdbfe">Candidatura · fit 86</text>
+    <rect x="20" y="106" width="194" height="40" rx="10" fill="#f59e0b" fill-opacity=".25"/>
+    <text x="34" y="131" class="m" fill="#fde68a">Mail · colloquio</text>
+    <rect x="20" y="156" width="194" height="40" rx="10" fill="#2563eb" fill-opacity=".25"/>
+    <text x="34" y="181" class="m" fill="#bfdbfe">LinkedIn · nota</text>
+    <text x="20" y="220" class="m" fill="#86efac">✓ niente parte senza OK</text>
+  </g>
+</svg>

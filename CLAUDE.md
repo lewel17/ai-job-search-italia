@@ -101,6 +101,9 @@ automatically from your Languages table above - don't duplicate them here. -->
 - `cover_letters/` - LaTeX cover letters (custom cover.cls template)
 - `.claude/skills/` - AI skill definitions for the application workflow
 - `.agents/skills/` - Job search CLI tools
+- `tools/` - zero-token scripts: dashboard, agent Hub, run log, target-company boards, PDF checks, call notes
+- `docs/` - guides to the agent team (`agenti.md`) and to customising the system (`personalizzazione.md`)
+- `examples/` - templates for target companies, outreach log and the Scout/Postino scheduled tasks
 
 ## Workflow for New Job Applications
 1. User provides a job posting (URL or text)

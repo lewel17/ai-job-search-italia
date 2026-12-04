@@ -10,6 +10,8 @@ Generate a self-contained HTML dashboard from `job_search_tracker.csv` and the a
 
 Create `reports/` if it does not exist.
 
+**Zero-token shortcut:** `python3 tools/refresh_dashboard.py` fills the ready-made `tools/dashboard_template.html` from the same tracker and `outcome.md` data with no model call. Use it for routine refreshes (it is what the scheduled Postino agent runs); follow the steps below when the user wants a freshly designed page or a custom path.
+
 ---
 
 ## Step 1: Collect Data
@@ -29,7 +31,8 @@ Status normalisation — map tracker values to six canonical buckets before comp
 - `interview` → **Interview**
 - `offer` → **Offer**
 - `hired` → **Hired**
-- `rejected` / `no_response` / `no response` / `offer_declined` / `offer declined` / `withdrawn` → **Rejected/Closed**
+- `rejected` / `no_response` / `no response` / `offer_declined` / `offer declined` → **Rejected/Closed**
+- `withdrawn` → **Archived** (a prepared application that was withdrawn or never sent). Label it "Archiviate (mai inviate)" in an Italian dashboard. Keep it out of the sent counts, the weekly activity chart, the conversion rate and the rejection rate, and give it its own neutral-coloured card
 - anything else → **Rejected/Closed**, and name the unrecognised value once in the status breakdown — matching is case-insensitive
 
    The bucket map tolerates the legacy space spellings on read so nothing written before

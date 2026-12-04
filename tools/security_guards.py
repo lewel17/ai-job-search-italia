@@ -90,6 +90,14 @@ ALLOWED_PERMISSIONS = {
     # Reads a file or stdin, writes only to an explicit --out, never fetches.
     "Bash(python tools/posting_guard.py:*)",
     "Bash(python3 tools/posting_guard.py:*)",
+    # The agent team (docs/agenti.md). All four are local, zero-token scripts:
+    # refresh_dashboard/build_hub/agent_log only read the tracker and write
+    # under reports/; check_targets runs every URL through robots_check.py and
+    # fetches GET-only from the boards listed in documents/target_careers.json.
+    "Bash(python3 tools/refresh_dashboard.py:*)",
+    "Bash(python3 tools/build_hub.py:*)",
+    "Bash(python3 tools/agent_log.py:*)",
+    "Bash(python3 tools/check_targets.py:*)",
 }
 
 # Rules that must stay in .claude/settings.json permissions.ask. An ask rule
@@ -208,6 +216,10 @@ ALLOWED_IGNORE_NEGATIONS = {
     "!cv/main_example.tex",
     "!cover_letters/cover_example.tex",
     "!documents/**/.gitkeep",
+    # README screenshots. Narrow on purpose: only *-demo.png in assets/readme/,
+    # which tools/make_demo.py renders from invented data. A real photo or a
+    # screenshot of a real tracker must never match this name.
+    "!assets/readme/*-demo.png",
 }
 
 # Hook commands the template legitimately ships, as "<Event>:<command>" strings.
