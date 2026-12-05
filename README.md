@@ -108,15 +108,15 @@ open demo/reports/hub.html demo/reports/application-dashboard.html
 
 ### 1. Fork and clone
 
-```bash
-gh repo fork lewel17/ai-job-search-italia --clone
-```
+Non serve: **la copia del passo 0 è già quella giusta.** Resta solo sul tuo computer, quindi i tuoi dati restano privati, e non ti serve un account GitHub. Continua da lì.
 
-> **Attenzione:** il fork di un repository pubblico è **public** anche lui, e `/setup` scrive i tuoi dati personali (personal data: nome, contatti, esperienze) nei file tracciati. Prima di lanciarlo, sposta la tua copia su un remote **privato** con la ricetta di [SETUP.md section 8](SETUP.md#8-pulling-upstream-updates-into-your-fork). Non pubblicare mai la tua copia di lavoro.
+> Fork (`gh repo fork lewel17/ai-job-search-italia --clone`) solo se vuoi la tua copia anche su GitHub: il fork di un repository pubblico è **public** anche lui, e `/setup` scrive i tuoi dati personali (personal data: nome, contatti, esperienze) nei file tracciati. In quel caso usa un repository **privato**, con la ricetta di [SETUP.md section 8](SETUP.md#8-pulling-upstream-updates-into-your-fork).
 
 ### 2. Strumenti
 
 ```bash
+# Bun, per le ricerche su LinkedIn e jobs.ch (salta se ce l'hai già):
+curl -fsSL https://bun.sh/install | bash
 python3 tools/install_portal_clis.py
 # LaTeX leggero su macOS, senza password di amministratore:
 curl -fsSL https://yihui.org/tinytex/install-bin-unix.sh | sh
