@@ -33,22 +33,23 @@ class TestForkWarningsAtTheDecisionPoint(unittest.TestCase):
     def assert_warns(self, body: str, where: str):
         self.assertRegex(
             body,
-            re.compile(r"public", re.IGNORECASE),
+            re.compile(r"public|pubblico", re.IGNORECASE),
             f"{where}'s fork section must say the fork will be public",
         )
-        self.assertIn(
-            "personal data",
+        # README.md is in Italian in this adaptation, SETUP.md in English.
+        self.assertRegex(
             body,
+            re.compile(r"personal data|dati personali"),
             f"{where}'s fork section must say /setup writes personal data into tracked files",
         )
         self.assertRegex(
             body,
-            re.compile(r"section 8|§8|#8-pulling", re.IGNORECASE),
+            re.compile(r"section 8|sezione 8|§8|#8-pulling", re.IGNORECASE),
             f"{where}'s fork section must point at SETUP.md section 8's private-remote recipe",
         )
 
     def test_readme_quick_start_warns_next_to_the_fork_command(self):
-        body = section(README.read_text(encoding="utf-8"), "### 1. Fork and clone")
+        body = section(README.read_text(encoding="utf-8"), "### 1. Scarica il progetto e guarda la demo")
         self.assertIn("gh repo fork", body, "sanity: the fork command lives in this section")
         self.assert_warns(body, "README")
 

@@ -94,50 +94,63 @@ L'idea è semplice: **Opus solo per decidere e scrivere, Sonnet per giudicare, H
 
 ## Quick start
 
-Serve un abbonamento Claude Pro o Max (o crediti API), più Python 3.10+, [Bun](https://bun.sh) e LaTeX. Guida completa (Windows, Linux, MacTeX) in [SETUP.md](SETUP.md).
+Cinque passi: il primo non richiede installazioni extra, l'ultimo è facoltativo. I comandi sono per macOS; per Windows e Linux segui [SETUP.md](SETUP.md).
 
-### 0. Guarda prima la demo
+**Ti servono:** un abbonamento Claude Pro o Max (o crediti API), [Claude Code](https://claude.com/claude-code), Git e Python 3.10 o più recente (controlla con `python3 --version`).
 
-Nessun dato personale, nessun account: genera un workspace finto e apri le due pagine.
+### 1. Scarica il progetto e guarda la demo
 
 ```bash
-git clone https://github.com/lewel17/ai-job-search-italia.git && cd ai-job-search-italia
+git clone https://github.com/lewel17/ai-job-search-italia.git
+cd ai-job-search-italia
 python3 tools/make_demo.py
 open demo/reports/hub.html demo/reports/application-dashboard.html
 ```
 
-### 1. Fork and clone
+Si aprono l'Hub e la dashboard con dati inventati. Se ti piace quello che vedi, continua da questa stessa cartella: è già la tua copia di lavoro, e non ti serve un account GitHub.
 
-Non serve: **la copia del passo 0 è già quella giusta.** Resta solo sul tuo computer, quindi i tuoi dati restano privati, e non ti serve un account GitHub. Continua da lì.
+> **I tuoi dati:** `/setup` scrive i tuoi dati personali (nome, contatti, esperienze) in file tracciati da git. Finché non fai push, non finiscono su GitHub. Non usare un fork (`gh repo fork`) per la tua ricerca: il fork di un repository pubblico è pubblico anche lui. Se vuoi una copia online, usa un repository **privato**: la ricetta è in [SETUP.md, sezione 8](SETUP.md#8-pulling-upstream-updates-into-your-fork).
 
-> Fork (`gh repo fork lewel17/ai-job-search-italia --clone`) solo se vuoi la tua copia anche su GitHub: il fork di un repository pubblico è **public** anche lui, e `/setup` scrive i tuoi dati personali (personal data: nome, contatti, esperienze) nei file tracciati. In quel caso usa un repository **privato**, con la ricetta di [SETUP.md section 8](SETUP.md#8-pulling-upstream-updates-into-your-fork).
+### 2. Installa gli strumenti
 
-### 2. Strumenti
+**Bun**, per cercare su LinkedIn e jobs.ch. Se ce l'hai già, lancia solo l'ultima riga:
 
 ```bash
-# Bun, per le ricerche su LinkedIn e jobs.ch (salta se ce l'hai già):
 curl -fsSL https://bun.sh/install | bash
+export PATH="$HOME/.bun/bin:$PATH"
 python3 tools/install_portal_clis.py
-# LaTeX leggero su macOS, senza password di amministratore:
-curl -fsSL https://yihui.org/tinytex/install-bin-unix.sh | sh
+```
+
+**LaTeX**, per creare i PDF di CV e lettere. Questa è TinyTeX, la versione leggera, e non chiede la password di amministratore. Se hai già MacTeX completo, salta questo blocco; se hai già TinyTeX, lancia solo `tlmgr install`:
+
+```bash
+curl -fsSL https://yihui.org/tinytex/install-bin-unix.sh | sh -s - /tmp --no-path
+echo 'export PATH="$HOME/Library/TinyTeX/bin/universal-darwin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
 tlmgr install moderncv fontawesome5 fontawesome6 academicons import luatexbase pgf \
   titlesec textpos xltxtra xunicode cite realscripts needspace
 ```
 
-### 3. Il tuo profilo
+### 3. Crea il tuo profilo
 
-1. Metti CV, PDF di LinkedIn e note dettagliate sulle tue esperienze in `documents/` (vedi [documents/README.md](documents/README.md)).
-2. Apri il progetto con Claude Code (app desktop: **Code → New session → Local**, oppure `claude` dal Terminale) e lancia **`/setup`**.
-3. Compila la sezione `## Giro` di `CLAUDE.md` (mercato prioritario, foto sì/no, sponsorship).
-4. Prova un giro a mano: **`/giro`**.
+1. Metti in `documents/` il tuo CV, il PDF di LinkedIn e qualche nota sulle tue esperienze ([quali file e dove](documents/README.md)).
+2. Apri la cartella con Claude Code: dall'app desktop **Code → New session → Local**, oppure `claude` dal Terminale.
+3. Scrivi **`/setup`** e rispondi alle domande.
+4. Compila la sezione `## Giro` di `CLAUDE.md`: mercato prioritario, foto nel CV, sponsorship.
 
-### 4. La squadra (facoltativo)
+### 4. Fai il primo giro
 
-1. Copia `examples/target_companies.example.md` e `examples/target_careers.example.json` in `documents/` (senza `.example`) e mettici le tue aziende.
-2. Crea i task programmati Scout e Postino dai modelli in [`examples/scheduled-tasks/`](examples/scheduled-tasks/) (app desktop: **Scheduled → New task**).
-3. Apri `reports/hub.html`: da lì vedi cosa aspetta il tuo OK.
+Nella stessa chat scrivi **`/giro`**. Claude cerca gli annunci, li valuta e ti prepara le candidature migliori in `outbox/`. Le rileggi e le invii tu.
 
-Passo per passo in [docs/personalizzazione.md](docs/personalizzazione.md).
+### 5. Accendi la squadra (facoltativo)
+
+Quando il giro a mano ti convince, puoi far lavorare Scout e Postino da soli ogni giorno:
+
+1. Scegli le tue aziende target partendo dagli esempi in [`examples/`](examples/).
+2. Crea i due task programmati dai modelli in [`examples/scheduled-tasks/`](examples/scheduled-tasks/).
+3. Apri `reports/hub.html` e guarda cosa aspetta il tuo OK.
+
+La guida passo per passo è in [docs/personalizzazione.md](docs/personalizzazione.md).
 
 ## Una giornata tipo
 
